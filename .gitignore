@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Secrets — NEVER commit
+.env
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# Airflow
+airflow/logs/
+
+# Streamlit
+streamlit/.streamlit/secrets.toml
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Testing
+.coverage
+.pytest_cache/
+.mypy_cache/
+
+# Data files (keep seeds)
+*.parquet
+!dbt_project/seeds/*.csv
+
+# Jupyter
+.ipynb_checkpoints/

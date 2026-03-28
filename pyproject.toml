@@ -1,0 +1,39 @@
+[project]
+# Core package metadata used by packaging tools and installers.
+name = "growthpulse"
+version = "0.1.0"
+description = "AI-powered product analytics with growth accounting and natural language querying"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+# Runtime dependencies needed by the app and pipeline itself.
+dependencies = [
+    "dlt[snowflake]>=0.5",
+    "requests>=2.31",
+    "snowflake-connector-python>=3.6",
+    "dbt-core>=1.7",
+    "dbt-snowflake>=1.7",
+    "anthropic>=0.39",
+    "openai>=1.50",
+    "mcp>=1.0",
+    "streamlit>=1.38",
+    "plotly>=5.22",
+    "python-dotenv>=1.0",
+    "loguru>=0.7",
+]
+
+[project.optional-dependencies]
+# Extra tools for local development, testing, and linting.
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "sqlfluff>=3.1",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
