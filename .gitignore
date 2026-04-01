@@ -30,6 +30,7 @@ streamlit/.streamlit/secrets.toml
 .coverage
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
 
 # Data files (keep seeds)
 *.parquet
@@ -37,3 +38,12 @@ streamlit/.streamlit/secrets.toml
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Backfill progress tracker and logs — local only, not for version control
+.backfill_checkpoint.json
+.dlt/
+*.log
+
+# Agentic coding tool local config — machine-specific, not for version control
+.claude/
+.codex/
