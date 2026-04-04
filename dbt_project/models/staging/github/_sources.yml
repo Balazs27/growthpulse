@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: github
+    description: Raw GitHub event records loaded into Snowflake by the dlt extraction pipeline.
+    database: DATAEXPERT_STUDENT
+    schema: "{{ env_var('STUDENT_SCHEMA') }}"
+    loader: dlt
+    config:
+      loaded_at_field: created_at
+      freshness:
+        warn_after: {count: 48, period: hour}
+        error_after: {count: 72, period: hour}
+    tables:
+      - name: github_events
+        description: Flattened GitHub Events API records for the repositories tracked by GrowthPulse.
+        columns:
+          - name: event_id
+            description: GitHub event ID from the source payload.
+            tests:
+              - not_null
+              - unique
+          - name: type
+            description: GitHub event type such as PushEvent or PullRequestEvent.
+            tests:
+              - not_null
+          - name: actor_login
+            description: GitHub login of the actor who triggered the event.
+            tests:
+              - not_null
+          - name: actor_id
+            description: Numeric GitHub user ID of the actor who triggered the event.
+            tests:
+              - not_null
+          - name: repo_name
+            description: Full repository name in owner/repo format.
+            tests:
+              - not_null
+          - name: org_login
+            description: GitHub organization login when present on the event.
+          - name: created_at
+            description: Event timestamp returned by GitHub.
+            tests:
+              - not_null
+          - name: action
+            description: Event action from the payload when GitHub provides one.
+          - name: payload_json
+            description: Raw payload object serialized as JSON text by the extractor.
+          - name: raw_json
+            description: Full original GitHub event serialized as JSON text by the extractor.

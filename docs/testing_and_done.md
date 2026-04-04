@@ -27,11 +27,13 @@ These checks apply to every change, regardless of area:
 
 ## New or modified dbt model (`dbt_project/`)
 
+- [ ] `dbt parse` succeeds
 - [ ] `dbt run --select <model>+` succeeds
 - [ ] `dbt test --select <model>+` passes (all schema and data tests)
 - [ ] `sqlfluff lint dbt_project/models/<path>` passes
 - [ ] Model uses `ref()` for all cross-model references (never hardcoded table names)
 - [ ] Schema YAML file exists alongside the model with `not_null`, `unique`, and any relevant `accepted_values` or `relationships` tests
+- [ ] Source-backed staging models use `source()` and have a `_sources.yml` definition where appropriate
 - [ ] Model naming follows convention: `stg_*`, `int_*`, `dim_*`, or `fct_*`
 
 ---

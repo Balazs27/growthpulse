@@ -24,9 +24,15 @@ Build dlt pipelines that fetch data from external APIs and load into Snowflake r
 
 ---
 
-## Phase 2: dbt Staging Models
+## Phase 2: dbt Staging Models 🚧 IN PROGRESS
 
 Create one staging model per raw source table. Light transformations only.
+
+**Status:**
+- `dbt_project/dbt_project.yml` and `dbt_project/profiles.yml` — **done**. dbt project initialized and validated locally with `dbt debug`.
+- `dbt_project/models/staging/github/_sources.yml` — **done**. Raw `github_events` Snowflake source defined with basic freshness and source tests.
+- `dbt_project/models/staging/github/stg_github_events.sql` — **done**. Initial staging model created for the GitHub raw table with light renaming, casting, and JSON parsing.
+- `dbt_project/models/staging/github/stg_github_events.yml` — **done**. Starter model documentation and schema tests added.
 
 **In scope:** `stg_github_events` (primary). `stg_hackernews_*` only if HN source is built. Column renaming, type casting, deduplication, `not_null`/`unique` schema tests, source freshness checks.
 
@@ -44,7 +50,7 @@ Add business logic transformations that prepare data for analytical consumption.
 
 **NOT in scope:** Mart-level aggregations, dashboards, MCP tools.
 
-**Prerequisites:** Phase 2 complete (staging models tested and passing).
+**Prerequisites:** Phase 2 complete (staging models tested and passing for the active sources in scope).
 
 ---
 

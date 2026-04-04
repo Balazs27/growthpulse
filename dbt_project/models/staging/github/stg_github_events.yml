@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_github_events
+    description: Staging view over raw GitHub events with standardized column names and parsed JSON fields.
+    columns:
+      - name: event_id
+        description: Stable GitHub event identifier used as the primary key in the raw extract.
+        tests:
+          - not_null
+          - unique
+      - name: event_type
+        description: GitHub event type for the record, such as PushEvent, IssuesEvent, or PullRequestEvent.
+        tests:
+          - not_null
+      - name: actor_login
+        description: GitHub username of the actor who triggered the event.
+        tests:
+          - not_null
+      - name: actor_id
+        description: Numeric GitHub user ID of the actor.
+        tests:
+          - not_null
+      - name: repo_name
+        description: Repository where the event occurred, stored as owner/repo.
+        tests:
+          - not_null
+      - name: org_login
+        description: Organization login associated with the event when GitHub provides it.
+      - name: event_created_at
+        description: Timestamp when the event occurred in GitHub.
+        tests:
+          - not_null
+      - name: event_date
+        description: UTC calendar date derived from the event timestamp.
+        tests:
+          - not_null
+      - name: event_action
+        description: Action value from the payload for event types that expose one.
+      - name: payload
+        description: Parsed JSON payload for event-type-specific analysis in later dbt layers.
+      - name: raw_event
+        description: Parsed JSON representation of the full original GitHub event.

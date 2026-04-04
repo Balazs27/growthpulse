@@ -1,10 +1,10 @@
 # Repository Guidelines
 
 ## Project Status & Planning
-Phase 1 (GitHub extraction) is complete. The live pipeline and GH Archive backfill are working. Raw data is in Snowflake. Currently entering Phase 2 (dbt staging models). Follow `docs/roadmap.md` for full status, build order, and scope boundaries; do not implement out of sequence unless the roadmap changes.
+Phase 1 (GitHub extraction) is complete. The live pipeline and GH Archive backfill are working. Raw data is in Snowflake. Phase 2 (dbt staging models) is now in progress: the dbt project is initialized and the first GitHub staging model is in place. Follow `docs/roadmap.md` for full status, build order, and scope boundaries; do not implement out of sequence unless the roadmap changes.
 
 ## Project Structure & Module Organization
-This repository is currently scaffold-first: the main directories exist, but many are placeholders for upcoming implementation. Use `extract/` for Python ingestion code, with one source module per API in `extract/sources/` and shared helpers in `extract/utils/`. Keep dbt models in `dbt_project/models/` using the staged layout: `staging/`, `intermediate/`, and `marts/`. Put Airflow DAGs in `airflow/dags/`, Streamlit UI code in `streamlit/`, MCP server code in `mcp_server/`, scripts in `scripts/`, docs and diagrams in `docs/`, and Python tests in `tests/`.
+This repository now has working extraction code plus an initialized dbt project, but several later-phase directories are still placeholders. Use `extract/` for Python ingestion code, with one source module per API in `extract/sources/` and shared helpers in `extract/utils/`. Keep dbt models in `dbt_project/models/` using the staged layout: `staging/`, `intermediate/`, and `marts/`. Put Airflow DAGs in `airflow/dags/`, Streamlit UI code in `streamlit/`, MCP server code in `mcp_server/`, scripts in `scripts/`, docs and diagrams in `docs/`, and Python tests in `tests/`.
 
 ## Build, Test, and Development Commands
 Use the `Makefile` as the main entrypoint:

@@ -234,21 +234,49 @@ growthpulse/
 git clone https://github.com/Balazs27/growthpulse.git
 cd growthpulse
 
-# 2. Configure environment
+# 2. Create and activate a virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# 3. Configure environment
 cp .env.example .env
 # Fill in your Snowflake credentials and API keys in .env
 
-# 3. Install dependencies
+# 4. Install project dependencies
 pip install -e ".[dev]"
 
-# 4. Set up Snowflake
+# 5. Set up Snowflake
 make setup-snowflake
 
-# 5. Run the pipeline
+# 6. Run the pipeline
 make extract        # Pull data from sources → Snowflake
 make transform      # Run dbt models
 make dashboard      # Launch Streamlit app at localhost:8501
 ```
+
+### dbt Setup Notes
+
+The dbt project lives in [`dbt_project/`](dbt_project/). If you run dbt commands directly instead of `make transform` / `make test`, activate the venv and point dbt at the repo-local config:
+
+```bash
+cd dbt_project
+source ../venv/bin/activate
+
+export DBT_PROFILES_DIR='.'
+export DBT_PROJECT_DIR='.'
+export DBT_PARTIAL_PARSE='False'
+
+# Also make sure Snowflake env vars are available, for example:
+export STUDENT_SCHEMA='<your_schema>'
+export SNOWFLAKE_USER='<your_user>'
+export SNOWFLAKE_PASSWORD='<your_password>'
+
+dbt debug
+dbt run --select stg_github_events
+dbt test --select stg_github_events
+```
+
+The first implemented dbt model is [`stg_github_events`](dbt_project/models/staging/github/stg_github_events.sql), backed by a raw Snowflake source definition in [`_sources.yml`](dbt_project/models/staging/github/_sources.yml).
 
 ### Optional: MCP Server
 
